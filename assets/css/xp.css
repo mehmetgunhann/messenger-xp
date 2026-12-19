@@ -1,0 +1,223 @@
+/* Messenger XP — Luna tarzı temel stiller (v1) */
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;font-family:Tahoma,"Segoe UI",Verdana,sans-serif;font-size:11px;color:#000;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font-family:inherit;font-size:11px}
+[hidden]{display:none!important}
+a{color:#0046d5}
+.ico{display:inline-block;flex:none;background-size:contain;background-repeat:no-repeat;background-position:center;vertical-align:middle}
+.ico.s16{width:16px;height:16px}.ico.s24{width:24px;height:24px}.ico.s32{width:32px;height:32px}.ico.s48{width:48px;height:48px}
+
+/* ---------- XP düğmeleri ve form öğeleri ---------- */
+.xbtn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:75px;height:23px;padding:0 10px;border:1px solid #003c74;border-radius:3px;
+  background:linear-gradient(180deg,#fff 0%,#ecebe6 86%,#d6d0c5 100%);color:#000;cursor:pointer;text-decoration:none;white-space:nowrap}
+.xbtn:hover{box-shadow:inset -1px 1px #fff0cf,inset 1px 2px #fdd889,inset -2px 2px #fbc761,inset 2px -2px #e5a01a}
+.xbtn:focus{outline:1px dotted #000;outline-offset:-4px}
+.xbtn:active{background:linear-gradient(180deg,#cdcac3,#e3e3db 8%,#e5e5de 94%,#f2f2f1)}
+.xbtn:disabled{color:#aca899;border-color:#c9c7ba;box-shadow:none;cursor:default}
+.xbtn.def{box-shadow:inset -1px 1px #cee7ff,inset 1px 2px #98b8ea,inset -2px 2px #bcd4f6,inset 1px -1px #89ade4,inset 2px -2px #89ade4}
+input[type=text],input[type=password],input[type=email],input[type=number],input[type=search],input[type=url],select,textarea,.xin{border:1px solid #7f9db9;background:#fff;padding:2px 4px;height:21px;border-radius:0;outline:none}
+textarea{height:auto}
+input:focus,textarea:focus,select:focus{border-color:#3d6ec9}
+fieldset{border:1px solid #d0d0bf;border-radius:4px;padding:8px 10px;margin:0 0 10px}
+legend{color:#0046d5;padding:0 3px}
+.progress{height:16px;border:1px solid #686868;border-radius:3px;background:#fff;padding:1px;overflow:hidden}
+.progress>i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,#2ec22e 0 8px,transparent 8px 10px);transition:width .2s}
+
+/* ---------- Masaüstü ---------- */
+body.xp-desktop{background:#000;user-select:none;-webkit-user-select:none}
+#desktop{position:fixed;left:0;top:0;right:0;bottom:30px;background:#004e98 center/cover no-repeat;overflow:hidden}
+#desk-icons{position:absolute;top:6px;left:4px;bottom:6px;display:flex;flex-direction:column;flex-wrap:wrap;align-content:flex-start;gap:4px 8px}
+.dicon{width:78px;display:flex;flex-direction:column;align-items:center;padding:4px 2px;border:1px dotted transparent;cursor:default}
+.dicon .lbl{margin-top:3px;max-width:76px;padding:0 2px;color:#fff;text-align:center;line-height:13px;text-shadow:1px 1px 1px #000,0 0 3px rgba(0,0,0,.6);word-wrap:break-word}
+.dicon.sel .ico{filter:brightness(.75) sepia(1) hue-rotate(185deg) saturate(4)}
+.dicon.sel .lbl{background:#0b61ff;text-shadow:none}
+.dicon.sel{border-color:rgba(255,255,255,.6)}
+#windows{position:absolute;inset:0;pointer-events:none}
+#windows>*{pointer-events:auto}
+body.exiting #desktop,body.exiting #taskbar{filter:grayscale(1) brightness(.85);transition:filter 1s}
+
+/* ---------- Pencere ---------- */
+.window{position:absolute;display:flex;flex-direction:column;min-width:180px;min-height:90px;padding:0 3px 3px;border-radius:8px 8px 0 0;
+  background:linear-gradient(90deg,#0042d6,#0058ee 4px,#0058ee calc(100% - 4px),#0042d6);box-shadow:2px 3px 10px rgba(0,0,0,.45)}
+.window.inactive{background:#7a96df;box-shadow:1px 2px 6px rgba(0,0,0,.3)}
+.window.minimized{display:none}
+.window.maximized{left:0!important;top:0!important;width:100%!important;height:100%!important;border-radius:0;padding:0 0 0;box-shadow:none}
+.window.maximized .title-bar{border-radius:0;margin:0}
+.window.maximized .resize-handle{display:none}
+.title-bar{flex:none;height:29px;display:flex;align-items:center;gap:5px;margin:0 -3px;padding:0 5px 0 6px;border-radius:7px 7px 0 0;cursor:default;touch-action:none;
+  background:linear-gradient(180deg,#0997ff 0%,#0053ee 8%,#0050ee 40%,#06f 88%,#06f 93%,#005bff 95%,#003dd7 96%,#003dd7 100%);
+  color:#fff;font:bold 13px "Trebuchet MS",Tahoma,sans-serif;text-shadow:1px 1px #0f1089}
+.window.inactive .title-bar{background:linear-gradient(180deg,#7697e7 0%,#7e9ee3 3%,#94afe8 6%,#97b4e9 8%,#82a5e4 14%,#7c9fe2 17%,#7996de 25%,#7b99e1 56%,#82a9e9 81%,#80a5e7 89%,#7b96e1 94%,#7a93df 97%,#abbae3 100%);color:#d8e4f8;text-shadow:none}
+.title-bar-text{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.2px}
+.title-bar-controls{display:flex;gap:2px;flex:none}
+.title-bar-controls button{position:relative;width:21px;height:21px;padding:0;border:1px solid #fff;border-radius:3px;cursor:pointer;
+  background:radial-gradient(circle at 90% 90%,#0054e9 0%,#2263d5 55%,#4479e4 70%,#a3bbec 90%,#fff 100%);box-shadow:inset 0 -1px 2px 1px #4646ff}
+.title-bar-controls button:hover{filter:brightness(1.18)}
+.title-bar-controls button:active{filter:brightness(.85)}
+.title-bar-controls .tb-close{background:radial-gradient(circle at 90% 90%,#cc4600 0%,#dc6527 55%,#cd7546 70%,#ffccb2 90%,#fff 100%);box-shadow:inset 0 -1px 2px 1px #da4600}
+.window.inactive .title-bar-controls button{opacity:.75}
+.tb-min::after{content:"";position:absolute;left:5px;bottom:4px;width:7px;height:3px;background:#fff}
+.tb-max::after{content:"";position:absolute;left:4px;top:4px;width:11px;height:11px;border:1px solid #fff;border-top-width:3px}
+.window.maximized .tb-max::after{left:7px;top:3px;width:8px;height:8px;border-top-width:2px}
+.window.maximized .tb-max::before{content:"";position:absolute;left:3px;top:7px;width:8px;height:8px;border:1px solid #fff;border-top-width:2px;background:#2a64d8;z-index:1}
+.tb-close::before,.tb-close::after{content:"";position:absolute;left:8.5px;top:3px;width:2px;height:13px;background:#fff;transform:rotate(45deg)}
+.tb-close::after{transform:rotate(-45deg)}
+.window-body{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;background:#ece9d8;overflow:hidden}
+.resize-handle{position:absolute;right:0;bottom:0;width:16px;height:16px;cursor:nwse-resize;touch-action:none;z-index:3}
+.window.dialog .window-body{flex:none}
+.window.shake{animation:xpshake .5s linear 2}
+@keyframes xpshake{0%,100%{transform:translate(0,0)}10%{transform:translate(-8px,-3px)}20%{transform:translate(7px,4px)}30%{transform:translate(-6px,2px)}40%{transform:translate(8px,-4px)}50%{transform:translate(-7px,3px)}60%{transform:translate(6px,-2px)}70%{transform:translate(-5px,4px)}80%{transform:translate(5px,-3px)}90%{transform:translate(-3px,2px)}}
+.drag-cover{position:fixed;inset:0;z-index:99999;cursor:move}
+
+/* ---------- Menü çubuğu / araç çubuğu / durum çubuğu ---------- */
+.menubar{flex:none;display:flex;align-items:center;height:21px;padding:0 2px;background:#ece9d8;border-bottom:1px solid #d8d2bd;overflow:hidden}
+.menubar>span{padding:2px 7px;cursor:default;white-space:nowrap}
+.menubar>span:hover,.menubar>span.open{background:#316ac5;color:#fff}
+.toolbar{flex:none;display:flex;align-items:center;gap:1px;padding:2px 3px;min-height:38px;border-bottom:1px solid #d8d2bd;background:linear-gradient(180deg,#fdfdfb,#ece9d8);overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.toolbar::-webkit-scrollbar{display:none}
+.tbtn{display:flex;align-items:center;gap:4px;flex:none;height:32px;padding:0 6px;border:1px solid transparent;border-radius:3px;background:none;color:#000;cursor:pointer;white-space:nowrap}
+.tbtn:hover:not(:disabled){border-color:#cecbc0;background:linear-gradient(#fff,#f1efe8);box-shadow:inset 0 -1px #d5d1c4}
+.tbtn:active:not(:disabled){background:#e3e1d8}
+.tbtn:disabled{opacity:.45;filter:grayscale(1);cursor:default}
+.tsep{flex:none;width:1px;height:28px;margin:0 3px;background:#c5c2b2;box-shadow:1px 0 #fff}
+.addrbar{flex:none;display:flex;align-items:center;gap:4px;height:26px;padding:0 4px;border-bottom:1px solid #d8d2bd;background:#ece9d8}
+.addrbar .lbl{color:#7f7c73}
+.addr-input{flex:1;min-width:0;display:flex;align-items:center;gap:4px;height:21px;padding:0 3px;background:#fff;border:1px solid #7f9db9;overflow:hidden;white-space:nowrap}
+.addr-input input{flex:1;min-width:0;border:0;height:19px;padding:0;outline:none}
+.addrbar .tbtn{height:21px}
+.statusbar{flex:none;display:flex;align-items:center;height:22px;padding:0 3px;gap:0;border-top:1px solid #d8d2bd;background:#ece9d8;overflow:hidden;white-space:nowrap}
+.statusbar>div{padding:0 8px;border-right:1px solid #c5c2b2;box-shadow:1px 0 #fff;height:16px;line-height:16px;overflow:hidden;text-overflow:ellipsis}
+.statusbar>div:first-child{flex:1}
+.statusbar>div:last-child{border:0;box-shadow:none}
+
+/* ---------- Görev çubuğu ---------- */
+#taskbar{position:fixed;left:0;right:0;bottom:0;height:30px;z-index:9000;display:flex;align-items:stretch;
+  background:linear-gradient(180deg,#1f2f86 0,#3165c4 3%,#3682e5 6%,#4490e6 10%,#3883e5 12%,#2b71e0 15%,#2663da 18%,#235bd6 20%,#2258d5 23%,#2157d6 38%,#245ddb 54%,#2562df 86%,#245fdc 89%,#2158d4 92%,#1d4ec0 95%,#1941a5 98%)}
+#startbtn{flex:none;display:flex;align-items:center;gap:5px;height:30px;margin-right:6px;padding:0 20px 0 10px;border:0;border-radius:0 10px 10px 0;cursor:pointer;
+  background:radial-gradient(ellipse at 40% 0%,#6ec85f 0%,transparent 60%),linear-gradient(180deg,#5eac56 0%,#3c9b3c 12%,#3d9e3d 45%,#36a136 80%,#2b8a2b 100%);
+  box-shadow:inset 2px 1px 3px rgba(255,255,255,.45),inset -2px -1px 3px rgba(0,0,0,.25),2px 0 4px rgba(0,0,0,.45);
+  color:#fff;font:italic bold 19px "Franklin Gothic Medium","Trebuchet MS",Tahoma,sans-serif;text-shadow:1px 1px 2px #1a4d1a}
+#startbtn i{font-style:italic;letter-spacing:.3px;margin-top:-2px}
+#startbtn:hover{filter:brightness(1.1)}
+#startbtn.active{filter:brightness(.82);box-shadow:inset 2px 2px 4px rgba(0,0,0,.5)}
+#quicklaunch{flex:none;display:flex;align-items:center;gap:1px;padding:0 6px 0 2px;border-right:1px solid #1a3d9e;box-shadow:1px 0 #3f7fe8}
+#quicklaunch button{width:24px;height:24px;display:flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:3px;background:none;cursor:pointer;padding:0}
+#quicklaunch button:hover{border-color:#80b0f5;background:rgba(255,255,255,.15)}
+#task-buttons{flex:1;min-width:0;display:flex;align-items:center;gap:3px;padding:0 4px;overflow:hidden}
+.task-btn{flex:0 1 160px;min-width:34px;height:24px;display:flex;align-items:center;gap:5px;padding:0 7px;border:0;border-radius:3px;cursor:pointer;
+  background:#3c81f3;box-shadow:inset -1px -1px 1px rgba(0,0,0,.25),inset 1px 1px 1px rgba(255,255,255,.35);color:#fff;white-space:nowrap;overflow:hidden;text-align:left}
+.task-btn span:last-child{overflow:hidden;text-overflow:ellipsis}
+.task-btn:hover{background:#53a3ff}
+.task-btn.active{background:#1e52b7;box-shadow:inset 1px 1px 2px rgba(0,0,0,.55),inset -1px -1px 1px rgba(255,255,255,.15)}
+.task-btn.flash{animation:tflash 1.1s steps(1) infinite}
+@keyframes tflash{0%{background:#f99c2c}50%{background:#3c81f3}}
+#tray{flex:none;display:flex;align-items:center;gap:5px;padding:0 10px 0 12px;color:#fff;border-left:1px solid #1042af;box-shadow:inset 1px 0 1px #18bbff;
+  background:linear-gradient(180deg,#0c59b9 1%,#139ee9 6%,#18b5f2 10%,#139beb 14%,#1290e8 19%,#0d8dea 63%,#0d9ff1 81%,#0f9eed 88%,#119be9 91%,#1392e2 94%,#137ed7 97%,#095bc9 100%)}
+.tray-ico{position:relative;display:flex;cursor:pointer;padding:2px}
+.tray-ico.off::after{content:"";position:absolute;right:0;bottom:0;width:8px;height:8px;border-radius:50%;background:#d22 radial-gradient(circle,#fff 0 1px,transparent 2px);border:1px solid #fff}
+.tray-st{position:absolute;right:-1px;bottom:-1px;width:8px;height:8px;border-radius:50%;border:1px solid #fff;background:var(--c,#9a9a9a)}
+#tray-vol.muted::after{content:"";position:absolute;left:1px;top:9px;width:18px;height:2px;background:#e00;transform:rotate(-40deg)}
+#clock{padding-left:4px;white-space:nowrap;cursor:default}
+
+/* ---------- Başlat menüsü ---------- */
+#startmenu{position:fixed;left:0;bottom:30px;z-index:9500;width:390px;max-width:100%;max-height:calc(100% - 30px);display:flex;flex-direction:column;
+  border-radius:8px 8px 0 0;overflow:visible;background:#4282d6;box-shadow:3px 0 8px rgba(0,0,0,.5);font-size:11px;user-select:none}
+.sm-top{flex:none;height:56px;display:flex;align-items:center;gap:8px;padding:6px;border-radius:8px 8px 0 0;color:#fff;font:bold 14px "Trebuchet MS",Tahoma;text-shadow:1px 1px 2px #000;
+  background:linear-gradient(180deg,#1868ce 0%,#0e60cb 12%,#0e60cb 20%,#1164cf 32%,#1667cf 33%,#1b6cd3 47%,#1e70d9 54%,#2476dc 60%,#297ae0 65%,#3482e3 77%,#3786e5 79%,#428ee9 90%,#4791eb 100%)}
+.sm-avatar{width:44px;height:44px;flex:none;border:2px solid #fff;border-radius:3px;background:#fff center/cover no-repeat;box-shadow:1px 1px 3px rgba(0,0,0,.5)}
+.sm-user{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sm-cols{position:relative;flex:1;min-height:0;display:flex;border-top:2px solid #e3a160;margin:0 2px}
+.sm-cols::before{content:"";position:absolute;left:0;right:0;top:-2px;height:2px;background:linear-gradient(90deg,transparent,#f6a54c 40%,#f6a54c 60%,transparent)}
+.sm-left{flex:1;min-width:0;display:flex;flex-direction:column;padding:6px 0;background:#fff;overflow:auto}
+.sm-right{width:180px;flex:none;padding:6px 0;background:#d3e5fa;border-left:1px solid #95bdee;overflow:auto}
+.sm-item{display:flex;align-items:center;gap:6px;padding:3px 8px;cursor:pointer;color:#000;white-space:nowrap}
+.sm-item.big{padding:4px 8px}
+.sm-item div{display:flex;flex-direction:column}
+.sm-item small{color:#7a7a7a}
+.sm-item:hover{background:#316ac5;color:#fff}
+.sm-item:hover small{color:#dfe8ff}
+.sm-right .sm-item{color:#0a246a;padding:4px 8px}
+.sm-right .sm-item.b{font-weight:bold}
+.sm-right .sm-item:hover{color:#fff}
+.sm-sep{flex:none;height:1px;margin:4px 10px;background:linear-gradient(90deg,transparent,#c5c5c5 30%,#c5c5c5 70%,transparent)}
+.sm-sep.r{background:linear-gradient(90deg,transparent,#a6c4ee 30%,#a6c4ee 70%,transparent)}
+.sm-spacer{flex:1;min-height:6px}
+.sm-allprog{display:flex;align-items:center;justify-content:center;gap:8px;padding:5px;cursor:pointer}
+.sm-allprog:hover,.sm-allprog.open{background:#316ac5;color:#fff}
+.sm-arrow{width:16px;height:16px;border-radius:3px;background:linear-gradient(135deg,#7bd36c,#2f9a1c);position:relative}
+.sm-arrow::after{content:"";position:absolute;left:6px;top:4px;border:4px solid transparent;border-left:5px solid #fff}
+.sm-bottom{flex:none;height:42px;display:flex;justify-content:flex-end;align-items:center;gap:6px;padding:0 8px;
+  background:linear-gradient(180deg,#4282d6 0%,#3b85e0 3%,#418ae3 5%,#418ae3 17%,#3c87e2 21%,#3786e4 26%,#3482e3 29%,#2e7ee1 39%,#2374df 49%,#2072db 57%,#196edb 62%,#176bd8 72%,#1468d1 75%,#1165cd 83%,#0e61cb 88%,#0a5cc6 94%,#0657c2 100%)}
+.sm-bottom button{display:flex;align-items:center;gap:5px;padding:3px 5px;border:0;border-radius:3px;background:none;color:#fff;cursor:pointer}
+.sm-bottom button:hover{background:rgba(255,255,255,.18)}
+.sm-sub{position:absolute;left:190px;bottom:44px;width:220px;max-height:calc(100vh - 100px);overflow:auto;background:#fff;border:1px solid #7a9ed8;border-left:3px solid #316ac5;box-shadow:2px 2px 6px rgba(0,0,0,.45);padding:3px 0;z-index:2}
+.sm-sub .sm-item{padding:4px 8px}
+.sm-tri{margin-left:auto;border:4px solid transparent;border-left:5px solid currentColor}
+.sm-subgrp{padding-left:16px;background:#f3f6fc}
+
+/* ---------- Bağlam menüsü ---------- */
+.ctx{position:fixed;z-index:9800;min-width:170px;max-width:280px;padding:2px;background:#fff;border:1px solid #aca899;box-shadow:2px 2px 3px rgba(0,0,0,.4);user-select:none}
+.ctx-item{display:flex;align-items:center;gap:6px;padding:3px 18px 3px 4px;cursor:default;white-space:nowrap}
+.ctx-item.b{font-weight:bold}
+.ctx-item:hover{background:#316ac5;color:#fff}
+.ctx-item.dis{color:#aca899;pointer-events:none}
+.ctx-item .ck{margin-left:auto}
+.ctx-sep{height:1px;margin:3px 1px;background:#aca899}
+
+/* ---------- İletişim kutuları ---------- */
+.dlg{display:flex;flex-direction:column;background:#ece9d8}
+.dlg-body{display:flex;gap:12px;align-items:flex-start;padding:16px 14px 12px}
+.dlg-text{flex:1;line-height:1.5;user-select:text;-webkit-user-select:text;word-break:break-word;max-height:55vh;overflow:auto}
+.dlg-text input{width:100%;margin-top:6px}
+.dlg-btns{display:flex;justify-content:center;gap:8px;padding:0 12px 12px;flex-wrap:wrap}
+.exit-ov{position:fixed;inset:0;z-index:9900;display:flex;align-items:center;justify-content:center}
+.exitdlg{width:320px;max-width:94%;border-radius:4px;overflow:hidden;box-shadow:4px 4px 16px rgba(0,0,0,.6)}
+.ed-top{height:44px;display:flex;align-items:center;padding:0 14px;background:#08246b;color:#fff;font:15px "Franklin Gothic Medium","Trebuchet MS",Tahoma}
+.ed-mid{display:flex;justify-content:space-around;gap:10px;padding:22px 10px;background:linear-gradient(180deg,#5a7edc,#7899e8 50%,#5a7edc);border-top:2px solid #8fb1f2}
+.ed-btn{display:flex;flex-direction:column;align-items:center;gap:6px;width:90px;border:0;background:none;color:#fff;cursor:pointer;font-size:11px}
+.ed-btn:hover .ico{filter:brightness(1.2) drop-shadow(0 0 3px #fff)}
+.ed-bot{display:flex;justify-content:flex-end;padding:8px 12px;background:#08246b}
+.busy-ov{position:fixed;inset:0;z-index:99990;display:flex;align-items:center;justify-content:center;background:#5a7edc;color:#fff;font:22px "Franklin Gothic Medium","Trebuchet MS",Tahoma}
+.standby-ov{position:fixed;inset:0;z-index:99990;background:#000;cursor:none}
+
+/* ---------- Bildirimler ---------- */
+#toasts{position:fixed;right:4px;bottom:34px;z-index:9400;display:flex;flex-direction:column-reverse;gap:4px;pointer-events:none}
+.toast{pointer-events:auto;width:200px;min-height:110px;display:flex;flex-direction:column;border:1px solid #6f8fd0;border-radius:3px;overflow:hidden;cursor:pointer;
+  background:linear-gradient(180deg,#fff 0%,#e8effc 60%,#c9dbf8 100%);box-shadow:2px 2px 6px rgba(0,0,0,.35);animation:toastIn .35s ease-out}
+.toast-h{display:flex;align-items:center;gap:4px;height:18px;padding:0 4px;background:linear-gradient(#e4ecfb,#c6d7f6);color:#1e3a8a;font-weight:bold}
+.toast-h .x{margin-left:auto;cursor:pointer;padding:0 3px}
+.toast-b{flex:1;display:flex;gap:8px;align-items:center;padding:8px}
+.toast-b img{width:40px;height:40px;border:1px solid #9cb3d8;border-radius:3px;object-fit:cover;background:#fff;flex:none}
+.toast-t{line-height:1.35;word-break:break-word;overflow:hidden;max-height:70px}
+.toast-t b{color:#0d2c8a}
+@keyframes toastIn{from{transform:translateY(120%);opacity:0}to{transform:none;opacity:1}}
+.balloon{position:fixed;right:8px;bottom:40px;z-index:9450;max-width:290px;padding:8px 26px 10px 10px;background:#ffffe1;border:1px solid #000;border-radius:8px;box-shadow:2px 2px 4px rgba(0,0,0,.35);animation:toastIn .3s}
+.balloon::after{content:"";position:absolute;right:46px;bottom:-12px;border:6px solid transparent;border-top:7px solid #ffffe1;border-left-color:transparent}
+.balloon::before{content:"";position:absolute;right:45px;bottom:-14px;border:7px solid transparent;border-top:8px solid #000}
+.balloon b{display:flex;align-items:center;gap:5px;margin-bottom:4px}
+.balloon .x{position:absolute;right:5px;top:4px;width:14px;height:14px;border:1px solid #aaa;border-radius:2px;text-align:center;line-height:11px;cursor:pointer;background:#fff}
+
+/* ---------- Mobil ---------- */
+@media (max-width:768px){
+  #desk-icons{gap:2px 4px}
+  .dicon{width:72px}
+  #quicklaunch{display:none}
+  #startbtn{padding:0 14px 0 8px;font-size:17px}
+  .task-btn{flex:0 1 44px;justify-content:center;padding:0 4px}
+  .task-btn span:last-child{display:none}
+  #tray{gap:3px;padding:0 6px 0 8px}
+  #tray-vol{display:none}
+  #startmenu{width:100%;border-radius:0}
+  .sm-right{width:46%}
+  .sm-sub{left:8px;right:8px;width:auto;bottom:44px}
+  .window:not(.small){border-radius:0}
+  .title-bar{height:32px}
+  .title-bar-controls button{width:26px;height:24px}
+  .tb-close::before,.tb-close::after{left:11px;top:4px;height:14px}
+  .toast{width:180px}
+}
+@supports (padding:max(0px)){
+  #taskbar{height:calc(30px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom)}
+  #desktop{bottom:calc(30px + env(safe-area-inset-bottom))}
+  #startmenu{bottom:calc(30px + env(safe-area-inset-bottom))}
+}

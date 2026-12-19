@@ -1,0 +1,65 @@
+/* Messenger XP — Hoş Geldiniz ekranı */
+.login-body{display:flex;flex-direction:column;height:100%;min-height:100%;background:#5a7edc;color:#fff;font-family:Tahoma,Verdana,sans-serif;overflow:hidden}
+.lg-top{position:relative;flex:none;height:78px;background:#00309c}
+.lg-top::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:linear-gradient(90deg,#00309c 0%,#5a7edc 10%,#bcd2ff 45%,#fff 50%,#bcd2ff 55%,#5a7edc 90%,#00309c 100%)}
+.lg-mid{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:auto;
+  background:radial-gradient(ellipse 60% 70% at 8% 12%,#94b4f5 0%,rgba(90,126,220,0) 70%),#5a7edc}
+.lg-left{flex:1;display:flex;flex-direction:column;align-items:flex-end;padding:0 34px;text-align:right}
+.lg-brand{display:flex;align-items:center;gap:12px}
+.lg-title{font:bold 34px "Franklin Gothic Medium","Trebuchet MS",Arial,sans-serif;text-shadow:1px 2px 2px rgba(0,0,60,.4)}
+.lg-hint{font-size:16px;margin:22px 0 0;text-shadow:1px 1px 1px rgba(0,0,60,.4)}
+.lg-divider{flex:none;width:1px;align-self:stretch;margin:40px 0;background:linear-gradient(180deg,rgba(255,255,255,0),#fff 25%,#fff 75%,rgba(255,255,255,0));opacity:.75}
+.lg-right{flex:1;align-self:stretch;display:flex;flex-direction:column;justify-content:center;padding:20px 30px;overflow:auto}
+#tiles{display:flex;flex-direction:column;gap:4px}
+.tile{display:flex;align-items:flex-start;gap:12px;width:360px;max-width:100%;padding:8px;border-radius:8px;cursor:pointer}
+.tile:hover{background:linear-gradient(90deg,rgba(0,48,156,.85),rgba(0,48,156,0))}
+.tile.sel{background:linear-gradient(90deg,#00309c 0%,rgba(0,48,156,.4) 70%,rgba(0,48,156,0))}
+.tile-pic{flex:none;width:56px;height:56px;border:2px solid #fff;border-radius:5px;background:#fff center/cover no-repeat;box-shadow:1px 1px 3px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center}
+.tile:hover .tile-pic,.tile.sel .tile-pic{border-color:#ffc85a}
+.tile-info{flex:1;min-width:0;padding-top:4px}
+.tile-name{font-size:18px;text-shadow:1px 1px 1px rgba(0,0,60,.5);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tile-sub{font-size:11px;color:#dbe6ff;margin-top:2px}
+.tile-form{display:flex;flex-direction:column;gap:5px;margin-top:8px}
+.tile-form .row{display:flex;align-items:center;gap:5px}
+.tile-form input{width:190px;height:24px;font-size:12px;border:1px solid #7f9db9;border-radius:2px;padding:0 5px}
+.go{width:24px;height:24px;flex:none;display:flex;align-items:center;justify-content:center;border:1px solid #fff;border-radius:3px;cursor:pointer;
+  background:linear-gradient(135deg,#6fde5b,#1f921f);box-shadow:inset 1px 1px 1px rgba(255,255,255,.5)}
+.go::after{content:"";border:6px solid transparent;border-left:8px solid #fff;margin-left:6px}
+.go:hover{filter:brightness(1.15)}
+.tile-links{display:flex;gap:12px;flex-wrap:wrap;font-size:11px}
+.tile-links a,.lg-form a,.lg-msg a{color:#fff;text-decoration:underline;cursor:pointer}
+.lg-form{display:flex;flex-direction:column;gap:7px;width:360px;max-width:100%;padding:12px 14px;border-radius:8px;background:rgba(0,48,156,.45);border:1px solid rgba(255,255,255,.25)}
+.lg-form h3{margin:0 0 4px;font:bold 17px "Trebuchet MS",Tahoma}
+.lg-form label{display:flex;flex-direction:column;gap:3px;font-size:12px}
+.lg-form input{height:25px;font-size:12px;color:#000}
+.lg-actions{display:flex;align-items:center;gap:14px;margin-top:4px}
+.lg-msg{width:360px;max-width:100%;margin:10px 0;padding:8px 10px;border-radius:6px;background:rgba(0,0,0,.22);line-height:1.45;font-size:12px}
+.lg-msg.good{background:rgba(32,120,40,.55)}
+.lg-msg.bad{background:rgba(170,20,20,.55)}
+.lg-bottom{position:relative;flex:none;min-height:86px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:10px 30px;background:#00309c}
+.lg-bottom::before{content:"";position:absolute;left:0;right:0;top:-2px;height:2px;background:linear-gradient(90deg,#00309c 0%,#466fd0 15%,#f9a55b 50%,#466fd0 85%,#00309c 100%)}
+.lg-power{display:flex;align-items:center;gap:8px;border:0;background:none;color:#fff;font-size:14px;cursor:pointer;padding:4px}
+.lg-power:hover span:last-child{text-decoration:underline}
+.lg-bottom-text{text-align:right;font-size:11px;line-height:1.5;color:#dbe6ff}
+.lg-card{width:420px;max-width:92%;padding:20px;border-radius:8px;background:rgba(0,48,156,.45);border:1px solid rgba(255,255,255,.3);font-size:13px;line-height:1.5}
+.lg-card h2{margin-top:0;font:bold 20px "Trebuchet MS",Tahoma}
+.lg-card .lg-form{width:auto;background:none;border:0;padding:0}
+.lg-welcome{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:#5a7edc}
+.lg-welcome-text{font:italic bold 54px "Franklin Gothic Medium","Trebuchet MS",Arial;text-shadow:2px 3px 3px rgba(0,0,60,.45);animation:wfade .6s}
+@keyframes wfade{from{opacity:0;transform:scale(.96)}to{opacity:1}}
+.lg-off{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;text-align:center;background:#000;color:#f79a2b;font:22px "Trebuchet MS",Tahoma;cursor:pointer}
+.lg-off small{color:#666;font-size:12px}
+@media (max-width:768px){
+  .lg-top{height:36px}
+  .lg-mid{flex-direction:column;justify-content:flex-start;align-items:stretch;padding:14px}
+  .lg-left{align-items:center;text-align:center;padding:4px 0 0}
+  .lg-title{font-size:26px}
+  .lg-hint{font-size:13px;margin-top:8px}
+  .lg-divider{width:86%;height:1px;align-self:center;margin:12px 0;background:linear-gradient(90deg,rgba(255,255,255,0),#fff 25%,#fff 75%,rgba(255,255,255,0))}
+  .lg-right{padding:0;justify-content:flex-start;align-items:center;overflow:visible}
+  .tile,.lg-form,.lg-msg{width:100%}
+  .tile-form input{width:100%;flex:1}
+  .lg-bottom{min-height:0;padding:10px 14px;flex-direction:column;gap:6px}
+  .lg-bottom-text{text-align:center}
+  .lg-welcome-text{font-size:36px}
+}

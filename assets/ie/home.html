@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Giriş Sayfası</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:13px Tahoma,Verdana,sans-serif;color:#222;background:#f1f5fc}
+.top{background:linear-gradient(180deg,#0b3c9c,#3b7de0);color:#fff;padding:18px 20px}
+.top h1{margin:0;font:bold 24px "Trebuchet MS",Tahoma}.top p{margin:4px 0 0;color:#dbe6ff}
+.box{max-width:760px;margin:18px auto;padding:0 14px}
+form{display:flex;gap:6px;margin-bottom:18px}
+input{flex:1;height:30px;border:1px solid #7f9db9;padding:0 8px;font-size:14px}
+button{height:30px;padding:0 16px;border:1px solid #003c74;border-radius:3px;background:linear-gradient(#fff,#ecebe6 86%,#d6d0c5);cursor:pointer;font:bold 12px Tahoma}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.grid a{display:block;padding:12px;border:1px solid #b9cef0;border-radius:6px;background:#fff;color:#1e3f96;text-decoration:none}
+.grid a:hover{background:#e8f0fd}.grid small{display:block;color:#777;margin-top:3px}
+h3{color:#1e3f96;font:bold 15px "Trebuchet MS",Tahoma;margin:20px 0 8px}
+.note{color:#666;font-size:12px;line-height:1.5;margin-top:20px}
+</style></head><body>
+<div class="top"><h1>Internet Explorer</h1><p>Giriş Sayfası</p></div>
+<div class="box">
+<form id="f"><input id="q" placeholder="Web'de arayın veya bir adres yazın" autofocus><button>Ara</button></form>
+<h3>Bağlantılar</h3>
+<div class="grid">
+  <a href="https://www.google.com/webhp?igu=1" data-nav>Google<small>Web'de arama</small></a>
+  <a href="https://tr.wikipedia.org" data-nav>Vikipedi<small>Özgür ansiklopedi</small></a>
+  <a href="https://www.openstreetmap.org/export/embed.html?bbox=28.80,40.95,29.15,41.12&amp;layer=mapnik" data-nav>Harita<small>OpenStreetMap — İstanbul</small></a>
+  <a href="https://www.bing.com/search?q=windows+xp" data-nav>Bing<small>Başka bir arama motoru</small></a>
+</div>
+<p class="note">İpucu: Bazı web siteleri güvenlik nedeniyle başka bir sayfanın içinde görüntülenmeyi engeller. Böyle bir sitede sayfa boş kalırsa, adres çubuğunun altındaki sarı bilgi çubuğuna tıklayarak siteyi yeni sekmede açabilirsiniz.</p>
+</div>
+<script>
+function nav(u){ if (parent !== window) parent.postMessage({ieNav:u}, location.origin); else location.href = u; }
+document.getElementById('f').addEventListener('submit', function(e){ e.preventDefault(); var v=document.getElementById('q').value.trim(); if(v) nav(v); });
+Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function(a){ a.addEventListener('click', function(e){ e.preventDefault(); nav(a.getAttribute('href')); }); });
+</script>
+</body></html>

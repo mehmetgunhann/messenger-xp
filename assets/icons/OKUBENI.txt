@@ -1,0 +1,24 @@
+SİMGE KLASÖRÜ
+=============
+Bu klasöre aşağıdaki adlarla PNG (veya GIF/ICO/WEBP/SVG) dosyaları koyarsanız,
+uygulama yerleşik simgeler yerine otomatik olarak sizin dosyalarınızı kullanır.
+Kod değişikliği gerekmez; sayfayı yenilemeniz yeterlidir.
+
+Önerilen boyut: 48x48 veya 32x32 piksel, saydam arka plan.
+
+computer.png       Bilgisayarım             my_docs.png      Belgelerim
+network.png        Ağ Bağlantılarım         my_pics.png      Resimlerim
+recycle_empty.png  Geri Dönüşüm (boş)       my_music.png     Müziğim
+recycle_full.png   Geri Dönüşüm (dolu)      folder.png       Klasör
+ie.png             Internet Explorer        drive.png        Yerel Disk (C:)
+wmp.png            Windows Media Player     cdrom.png        CD Sürücüsü
+msn.png            MSN Messenger            file.png         Genel dosya
+start.png          Başlat düğmesi logosu    txt.png / image.png / audio.png / video.png
+notepad.png  calc.png  minesweeper.png  control_panel.png  help.png  search.png  run.png
+logoff.png  shutdown.png  standby.png  refresh.png  display.png  volume.png  sound.png
+back.png  forward.png  up.png  home.png  stop.png  fav.png  upload.png  download.png
+delete.png  rename.png  restore.png  newfolder.png  info.png  warning.png  error.png
+user.png  avatar.png (varsayılan profil resmi)  nudge.png  emoticon.png  sendfile.png
+lock.png  storage.png  mail.png  add.png  block.png  games.png  accessories.png  datetime.png
+
+Tam liste için assets/img/ klasöründeki .svg dosyalarının adlarına bakın.

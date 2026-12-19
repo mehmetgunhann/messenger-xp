@@ -1,0 +1,12 @@
+SES KLASÖRÜ
+===========
+Bu klasöre aşağıdaki adlarla .mp3 / .wav / .ogg dosyaları koyarsanız kullanılır.
+Dosya yoksa tarayıcıda sentezlenen kısa sesler çalınır.
+
+startup   Masaüstü açılış sesi
+logoff    Oturumu kapatma sesi
+message   Yeni anlık ileti
+online    Kişi oturum açtı / kişi ekleme isteği
+nudge     Titreşim
+error     Hata / uyarı
+ding      Bilgi iletişim kutusu

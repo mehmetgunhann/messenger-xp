@@ -1,0 +1,5 @@
+DUVAR KAĞIDI KLASÖRÜ
+====================
+Bu klasöre koyduğunuz JPG / PNG / WEBP / GIF dosyaları, kullanıcıların
+Denetim Masası > Görünüm ve Temalar ekranında duvar kağıdı olarak listelenir.
+Önerilen boyut: 1920x1080.
